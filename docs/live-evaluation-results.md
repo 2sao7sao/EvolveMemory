@@ -1,6 +1,6 @@
 # Live project-continuation evaluation — 2026-11-16
 
-**Project facts can now be resumed, but preference correction failed.** This is a synthetic-user / real-model trial, not the owner's actual conversation, a blind study, or acceptance of long-term understanding. Implementation: [draft PR #17](https://github.com/2sao7sao/EvolveMemory/pull/17); protocol: [draft PR #12](https://github.com/2sao7sao/EvolveMemory/pull/12); follow-up: [issue #14](https://github.com/2sao7sao/EvolveMemory/issues/14).
+**Project facts can now be resumed, and the 2026-11-18 polarity fix stopped negated-preference reverse reinforcement, while semantic-reviewer variance on durable project facts remains open.** This is a synthetic-user / real-model trial, not the owner's actual conversation, a blind study, or acceptance of long-term understanding. Implementation: [PR #17](https://github.com/2sao7sao/EvolveMemory/pull/17) and [PR #18](https://github.com/2sao7sao/EvolveMemory/pull/18) (merged 2026-11-18); protocol: [PR #12](https://github.com/2sao7sao/EvolveMemory/pull/12) (merged 2026-11-18); open follow-ups: [issue #14](https://github.com/2sao7sao/EvolveMemory/issues/14) and [issue #19](https://github.com/2sao7sao/EvolveMemory/issues/19).
 
 ## Fixed method and provenance
 
@@ -78,11 +78,11 @@ Final code passed **205 pytest tests + 165 subtests**, **205 unittest tests**, *
 3. P1: align real extraction with the typed state contract; verify busy → available and expiry across sessions.
 4. Then use unseen project scripts, repeated samples and owner feedback to evaluate naturalness, redundant questions and repeated anecdotes. Keep ordinary supported adaptation autonomous; do not fix these errors by requiring confirmation of every profile.
 
-PR #17 remains draft because these experience failures are material. The broader protocol still lacks complete current-materials-only host controls, full source-history search, atomic concurrent revocation, delivery receipts, production authentication and longitudinal validation. This experiment neither closes #14 nor marks U01–U08 accepted.
+At the time of Run 04 (2026-11-16), PR #17 remained draft while those P0 polarity failures were open; after the PR #18 fix and 2026-11-18 re-run below, PR #12, PR #18, and PR #17 were merged into `main`. The broader protocol still lacks complete current-materials-only host controls, full source-history search, atomic concurrent revocation, delivery receipts, production authentication, and longitudinal validation. Neither run closes [#14](https://github.com/2sao7sao/EvolveMemory/issues/14) or [#19](https://github.com/2sao7sao/EvolveMemory/issues/19), nor marks U01–U08 accepted.
 
 ## Re-run after the evidence-polarity fix — 2026-11-18
 
-Code `c67dfaa` (draft host branch, includes [PR #18](https://github.com/2sao7sao/EvolveMemory/pull/18)). Same frozen
+Code `c67dfaa` (includes [PR #18](https://github.com/2sao7sao/EvolveMemory/pull/18), subsequently merged to `main` via [PR #17](https://github.com/2sao7sao/EvolveMemory/pull/17)). Same frozen
 scenario, same two arms, same `deepseek-flash`, no changes to the user script.
 
 | Item | Previous run | This run |
@@ -99,7 +99,7 @@ The fix makes a preference's direction come from the quoted text, so a negation 
 
 **Still open after this run:**
 
-- The semantic reviewer rejected one durable project fact in T23 (`project_xiaojing_search_empty_state_copy`) as `current_request_not_lasting_evidence`, while the analogous T07 copy change was accepted. That is reviewer variance on project facts, not evidence polarity, and it leaves project-fact recall unreliable.
+- The semantic reviewer rejected one durable project fact in T23 (`project_xiaojing_search_empty_state_copy`) as `current_request_not_lasting_evidence`, while the analogous T07 copy change was accepted. That is reviewer variance on project facts, not evidence polarity, and it leaves project-fact recall unreliable (tracked in [issue #19](https://github.com/2sao7sao/EvolveMemory/issues/19)).
 - This is one run of a synthetic user script with non-blind assistant review. It is not held-out validation or owner acceptance, and U01–U08 remain unaccepted.
 - Raw dialogue, requests, and SQLite stay in the maintenance workspace `reports/EvolveMemory-live-rerun-20261118/`; only the counts and checks above are recorded here.
 ## Reproduce

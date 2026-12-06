@@ -140,18 +140,16 @@ The English and Chinese README now share a concise sequence: hero, one-line purp
 
 | Asset | Role |
 | --- | --- |
-| `assets/readme-banner.png` | Shared README hero export; the adjacent SVG is the editable source. |
+| `assets/readme-banner.png` / `assets/readme-banner.svg` | 1600 × 600 7SAO Layer 01 hero (confirmed Tongtong `complete` pose, `#F2A2C7` memory accent); `docs/assets/readme-banner.svg` mirrors the self-contained SVG for GitHub Pages. |
 | `assets/runtime_contract_map_v2.svg` | One workflow illustration in both READMEs. |
 | `activation_model_v2.svg`, `semantic_gravity_model_v2.svg`, `write_governance_model_v2.svg` | Technical illustrations retained in the runtime references. |
-| `docs/assets/replay_gate_summary_v2.svg` | Existing detailed replay illustration retained on disk; no longer a second large README panel. |
-| Two historical hero PNGs plus `architecture.svg`, `inference_validation_engine.svg`, `mode_matrix.svg`, `semantic_gravity_world_knowledge.svg`, `state_temporal_anomaly_model.svg` | No references found in the scanned Markdown/HTML baseline. Retained pending a complete external-consumer check; not used as current README assets. |
-
-The baseline's two unreferenced hero PNGs total approximately 3.22 MiB. Keeping them out of the README reduces visual duplication; no source asset was deleted during this review.
+| `docs/assets/replay_gate_summary_v2.svg` | Detailed replay illustration used on `docs/index.html`. |
+| `architecture.svg`, `inference_validation_engine.svg`, `mode_matrix.svg`, `semantic_gravity_world_knowledge.svg`, `state_temporal_anomaly_model.svg` | Retained technical SVG figures; the two unreferenced legacy hero PNGs (`evolvememory-math-runtime-hero.png`, `adaptive-memory-engine-hero.png`) were removed on 2026-12-05. |
 
 ## Brand assets
 
-Both language editions use the same 1600 × 600 hero, shared seated penguin, and project-specific accent and symbol. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
+Both language editions and `docs/index.html` share the 7SAO Layer 01 banner featuring the confirmed original Tongtong (`complete` pose) from `7sao-design` and the `#F2A2C7` memory accent; the earlier AI-generated laptop mascot was retired for character fidelity. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
 
 ## Tracked follow-up
 
-[Next milestone / 下一阶段任务 #14](https://github.com/2sao7sao/EvolveMemory/issues/14) contains the actionable checklist. The maintenance PR [hosted CI](https://github.com/2sao7sao/EvolveMemory/actions/runs/43888749021) passed on 2026-11-16 at `68d12e2`; historical runtime and provider results retain their original scope.
+[Issue #19](https://github.com/2sao7sao/EvolveMemory/issues/19) (T23 durable project fact rejected by semantic review) and [Issue #14](https://github.com/2sao7sao/EvolveMemory/issues/14) (broader host controls, typed state expiry, and longitudinal `U01–U08` acceptance) track open work. `.github/workflows/pages.yml` now deploys `docs/` on `main` pushes once GitHub Pages is enabled in repository settings.

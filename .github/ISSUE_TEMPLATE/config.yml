@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security & Privacy Policy
+    url: https://github.com/2sao7sao/EvolveMemory/blob/main/SECURITY.md
+    about: Do not paste real user transcripts, SQLite stores, or API keys in public issues.
+  - name: Runtime Reference & Docs
+    url: https://github.com/2sao7sao/EvolveMemory/blob/main/docs/runtime-reference.md
+    about: Check v2 API contracts, gate rules, and reproducible evaluation commands before filing.

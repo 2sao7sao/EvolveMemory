@@ -3,129 +3,306 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EvolveMemory | Adaptive memory runtime</title>
+    <title>EvolveMemory | Layer 01 · Governed memory runtime</title>
     <style>
       :root {
-        --bg: #edf6f6;
-        --ink: #132638;
-        --muted: #5d7480;
-        --panel: #ffffff;
-        --line: #cbdde0;
-        --blue: #1b6f8f;
-        --rose: #bd5b63;
-        --green: #167b63;
+        --ink: #111722;
+        --ink-2: #161d2a;
+        --line: #2b3443;
+        --cream: #f7f5f0;
+        --body: #d0d7e4;
+        --muted: #9aa6bc;
+        --mint: #afd6c7;
+        --accent: #f2a2c7;
+        --knowledge: #a3d5c6;
+        --verdict: #e8b78d;
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        color: var(--ink);
+        color: var(--body);
         background:
-          radial-gradient(circle at 16% 10%, #d9eef5 0, transparent 24%),
-          radial-gradient(circle at 88% 0%, #ffe1dd 0, transparent 26%),
-          linear-gradient(135deg, #eef8f8, #f8fbfb 55%, #fff3ef);
-        font: 16px/1.56 "Avenir Next", "Trebuchet MS", Verdana, sans-serif;
+          radial-gradient(circle at 82% 8%, rgba(242, 162, 199, 0.14) 0, transparent 34%),
+          radial-gradient(circle at 14% 18%, rgba(175, 214, 199, 0.09) 0, transparent 28%),
+          linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
       }
-      main { max-width: 1180px; margin: 0 auto; padding: 44px 22px 68px; }
-      header { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(330px,0.9fr); gap: 30px; align-items: center; min-height: 560px; }
-      h1 { margin: 0; font: 900 clamp(48px, 8vw, 104px)/0.88 Georgia, "Times New Roman", serif; letter-spacing: -0.06em; }
-      h2 { margin: 0 0 14px; font: 800 28px/1.1 Georgia, "Times New Roman", serif; }
+      a { color: var(--accent); }
+      main { max-width: 1120px; margin: 0 auto; padding: 36px 22px 72px; }
+      .stack-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        margin-bottom: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(22, 29, 42, 0.82);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .stack-bar a { text-decoration: none; font-weight: 600; }
+      .stack-bar a.k { color: var(--knowledge); }
+      .stack-bar a.v { color: var(--verdict); }
+      .banner-wrap {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+        background: var(--ink);
+      }
+      .banner-wrap img { display: block; width: 100%; height: auto; }
+      .intro {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+        gap: 20px;
+        align-items: stretch;
+      }
+      h1, h2, h3 { color: var(--cream); margin: 0 0 12px; letter-spacing: -0.02em; }
+      h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+      h2 { font-size: 22px; line-height: 1.25; }
       p { margin: 0 0 14px; }
-      code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
-      .eyebrow { color: var(--rose); font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
-      .subtitle { max-width: 760px; margin-top: 24px; color: var(--muted); font-size: 21px; }
-      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-      .button { display: inline-flex; border: 1px solid var(--blue); border-radius: 999px; padding: 12px 17px; color: #fff; background: var(--blue); text-decoration: none; font-weight: 800; }
-      .button.secondary { color: var(--blue); background: rgba(255,255,255,0.68); }
-      .hero-card, .panel, .metric { border: 1px solid var(--line); background: rgba(255,255,255,0.86); border-radius: 26px; box-shadow: 0 22px 60px rgba(19,38,56,0.09); }
-      .hero-card { padding: 24px; }
-      .gate { display: grid; gap: 12px; }
-      .gate div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: #fafdff; font-weight: 800; }
+      code {
+        font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.92em;
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--cream);
+      }
+      .panel, .metric {
+        border: 1px solid var(--line);
+        background: rgba(22, 29, 42, 0.88);
+        border-radius: 20px;
+        padding: 22px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 10px 16px;
+        color: var(--ink);
+        background: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .button.secondary {
+        color: var(--cream);
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .gate-list { display: grid; gap: 9px; margin-top: 10px; }
+      .gate-list div {
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(17, 23, 34, 0.72);
+        color: var(--cream);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .metrics {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .metric { padding: 18px; }
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .metric strong {
+        display: block;
+        margin-top: 6px;
+        color: var(--cream);
+        font-size: 24px;
+      }
+      .metric small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+      .section { margin-top: 22px; }
       .grid { display: grid; gap: 18px; }
       .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .section { padding-top: 28px; }
-      .panel { padding: 24px; }
-      .metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
-      .metric { padding: 18px; }
-      .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 900; text-transform: uppercase; }
-      .metric strong { display: block; margin-top: 8px; font-size: 26px; }
-      .screenshot { width: 100%; border-radius: 24px; border: 1px solid var(--line); background: #fff; }
+      .screenshot {
+        display: block;
+        width: 100%;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+      }
       table { width: 100%; border-collapse: collapse; }
-      td, th { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-      th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+      td, th {
+        padding: 11px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14px;
+      }
+      th {
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      ul.clean { margin: 0; padding-left: 18px; }
+      ul.clean li { margin-bottom: 8px; }
+      footer {
+        margin-top: 32px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+      }
       @media (max-width: 880px) {
-        header, .grid.two, .metrics { grid-template-columns: 1fr; }
-        header { min-height: auto; }
+        .intro, .grid.two, .metrics { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
     <main>
-      <header>
-        <section>
-          <div class="eyebrow">Adaptive Memory Runtime</div>
-          <h1>EvolveMemory</h1>
-          <p class="subtitle">
-            Memory should make AI feel more natural, not more intrusive. EvolveMemory
-            decides what to remember, what to retrieve, how to use it, and when to stay silent.
+      <nav class="stack-bar" aria-label="7SAO agent stack">
+        <span>Layer 01 of the <a href="https://github.com/2sao7sao">7SAO</a> self-evolving agent stack</span>
+        <span>
+          <strong><a href="https://github.com/2sao7sao/EvolveMemory">EvolveMemory</a> (person)</strong> ·
+          <a class="k" href="https://github.com/2sao7sao/EvolveKB">EvolveKB</a> (knowledge) ·
+          <a class="v" href="https://github.com/2sao7sao/Lean-4-Agent-Eval">Lean-4-Agent-Eval</a> (verification)
+        </span>
+      </nav>
+
+      <div class="banner-wrap">
+        <img src="./assets/readme-banner.svg" alt="EvolveMemory — Layer 01 / The Person Layer: Remember with context. Use memory with care." />
+      </div>
+
+      <section class="intro">
+        <div class="panel">
+          <div class="eyebrow">Research Prototype · v0.5.0</div>
+          <h1>A memory runtime that learns about people over time, revises its understanding, and adapts naturally.</h1>
+          <p>
+            Retrieval is not permission. EvolveMemory separates candidate extraction, evidence-backed write governance,
+            scoped retrieval, and memory-use gating so an assistant knows what to store, how to adapt, when to revise
+            after correction, and when to stay silent.
           </p>
           <div class="actions">
-            <a class="button" href="https://github.com/2sao7sao/EvolveMemory">GitHub</a>
-            <a class="button secondary" href="https://github.com/2sao7sao/EvolveMemory/blob/main/examples/adaptive_memory_replay.md">Read replay</a>
-            <a class="button secondary" href="https://github.com/2sao7sao/EvolveMemory/blob/main/CONTRIBUTING.md">Contribute</a>
+            <a class="button" href="https://github.com/2sao7sao/EvolveMemory">GitHub Repository</a>
+            <a class="button secondary" href="https://github.com/2sao7sao/EvolveMemory/blob/main/README.zh-CN.md">简体中文</a>
+            <a class="button secondary" href="https://github.com/2sao7sao/EvolveMemory/blob/main/docs/runtime-reference.md">Runtime Reference</a>
+            <a class="button secondary" href="https://github.com/2sao7sao/EvolveMemory/blob/main/docs/live-evaluation-results.md">Live Evaluation</a>
           </div>
-        </section>
-        <aside class="hero-card">
-          <h2>Retrieval is not permission.</h2>
-          <div class="gate">
-            <div>Extract memory proposals</div>
-            <div>Govern writes and corrections</div>
-            <div>Retrieve relevant candidates</div>
-            <div>Gate direct/style/follow-up/suppress use</div>
-            <div>Compile response policy without awkward recall</div>
+        </div>
+        <aside class="panel">
+          <div class="eyebrow">Governed Loop</div>
+          <h2>Five explicit boundaries</h2>
+          <div class="gate-list">
+            <div>1. Propose candidates (rules, <code>llm_payload</code>, or DeepSeek host)</div>
+            <div>2. Govern writes, polarity, and temporary retention</div>
+            <div>3. Retrieve within authorized session/project/global scope</div>
+            <div>4. Gate into direct, style, follow-up, constraint, or suppress</div>
+            <div>5. Correct, retire, forget, and export an inspectable audit log</div>
           </div>
         </aside>
-      </header>
+      </section>
 
-      <section class="metrics">
-        <div class="metric"><span>CI</span><strong>tests + evals</strong></div>
-        <div class="metric"><span>Eval suites</span><strong>10 local</strong></div>
-        <div class="metric"><span>LLM ingest</span><strong>provider-free</strong></div>
-        <div class="metric"><span>Gate</span><strong>permissioned use</strong></div>
+      <section class="metrics" aria-label="Verified repository checks">
+        <div class="metric">
+          <span>Unit &amp; HTTP Suite</span>
+          <strong>263 passed</strong>
+          <small>249 pytest subtests · Python 3.11</small>
+        </div>
+        <div class="metric">
+          <span>Deterministic Evals</span>
+          <strong>11 / 11 suites</strong>
+          <small>Provider-free seed checks</small>
+        </div>
+        <div class="metric">
+          <span>Adaptive Replay</span>
+          <strong>8 / 8 gates</strong>
+          <small><code>python -m memory_system.demo</code></small>
+        </div>
+        <div class="metric">
+          <span>Live Host Trial</span>
+          <strong>24 turns × 2</strong>
+          <small>DeepSeek-flash vs. recent-only</small>
+        </div>
       </section>
 
       <section class="section grid two">
         <div class="panel">
-          <h2>What makes it different?</h2>
-          <p>EvolveMemory does not just inject retrieved facts into prompts. It turns memory into a control layer: direct use, style-only, follow-up, summarize-only, hidden constraint, clarify, or suppress. Retrieval is not permission.</p>
+          <h2>Governed use &amp; autonomous revision</h2>
+          <p>
+            Supported ordinary preferences accumulate across independent source turns and shape responses quietly without
+            mandatory confirmation prompts, while weak or duplicated signals stay tentative. Negated preferences record
+            counter-evidence rather than reinforcing old traits, and explicit corrections or deletions propagate to active state.
+          </p>
         </div>
         <div class="panel">
-          <h2>LLM proposal ingest</h2>
-          <p>The v2 ingest API accepts provider-free <code>llm_payload</code> proposals. They are validated, normalized, privacy-checked, and then routed through deterministic write governance before anything is stored.</p>
-          <code>extractor: "llm_payload"</code>
+          <h2>Offline runtime + bounded live host</h2>
+          <p>
+            Run deterministic local replays and FastAPI endpoints without an API key, or run the 24-turn synthetic-user
+            evaluation against real <code>deepseek-flash</code> responses with a two-pair recent window, gate-safe projections,
+            and full request/decision capture.
+          </p>
         </div>
       </section>
 
       <section class="section">
-        <img class="screenshot" src="./assets/replay_gate_summary_v2.svg" alt="EvolveMemory gate replay screenshot" />
+        <img class="screenshot" src="./assets/replay_gate_summary_v2.svg" alt="Static summary of the EvolveMemory synthetic adaptive replay and gate checks" />
       </section>
 
-      <section class="section panel">
-        <h2>Metrics that matter</h2>
-        <table>
-          <thead><tr><th>Metric</th><th>Question</th></tr></thead>
-          <tbody>
-            <tr><td>gate_action_accuracy</td><td>Did expected memory-use actions match regression cases?</td></tr>
-            <tr><td>explicit_suppression_rate</td><td>Did a no-mention request suppress the matching event?</td></tr>
-            <tr><td>style_continuity_rate</td><td>Did preferences still shape answers without exposing facts?</td></tr>
-            <tr><td>prompt_safety_rate</td><td>Was direct visible memory omitted for the no-mention query?</td></tr>
-            <tr><td>correction_retirement_rate</td><td>Did correction retire sensitive state and derived profile memory?</td></tr>
-            <tr><td>extraction_eval</td><td>Did LLM payload validation normalize valid proposals and reject unsafe ones?</td></tr>
-            <tr><td>write_decision_eval</td><td>Did write governance choose create, review, supersede, or evidence-only correctly?</td></tr>
-            <tr><td>retrieval_privacy_eval</td><td>Did the gate suppress sensitive or non-promptable memory when needed?</td></tr>
-            <tr><td>v2_ingest_eval</td><td>Did API ingest route LLM payload candidates through deterministic governance?</td></tr>
-          </tbody>
-        </table>
+      <section class="section grid two">
+        <div class="panel">
+          <h2>Deterministic suite coverage</h2>
+          <table>
+            <thead><tr><th>Suite / Metric</th><th>What it checks</th></tr></thead>
+            <tbody>
+              <tr><td><code>gate_eval</code> / <code>product_replay_eval</code></td><td>Direct, style-only, follow-up, summarize-only, and explicit no-mention suppression.</td></tr>
+              <tr><td><code>profile_evidence_eval</code></td><td>Multi-turn evidence accumulation and counter-evidence boundaries.</td></tr>
+              <tr><td><code>extraction_eval</code> / <code>v2_ingest_eval</code></td><td><code>llm_payload</code> schema validation, privacy classification, and v2 write routing.</td></tr>
+              <tr><td><code>write_decision_eval</code></td><td>Create, merge, supersede, review, and evidence-only governance paths.</td></tr>
+              <tr><td><code>retrieval_privacy_eval</code> / <code>retrieval_math_eval</code></td><td>Sensitive suppression, prompt safety, and hybrid scoring math.</td></tr>
+              <tr><td><code>response_policy_eval</code> / <code>event_skill_eval</code></td><td>Compiled prompt constraints and opt-in event lifecycle behavior.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>Boundaries (what this does not prove)</h2>
+          <ul class="clean">
+            <li><strong>Research prototype, not production infrastructure:</strong> lacks authentication, multi-tenant isolation, encryption at rest, streaming concurrent revocation, and delivery receipts.</li>
+            <li><strong>Contract tests ≠ lived experience:</strong> passing 263 unit tests and 11 deterministic suites verifies local invariants, not longitudinal human-AI companionship or acceptance criteria <code>U01–U08</code>.</li>
+            <li><strong>Open live-model gaps:</strong> the 2026-11-18 DeepSeek re-run fixed negated-preference reverse reinforcement, but semantic-reviewer variance still rejected a durable project copy fact in T23 (<a href="https://github.com/2sao7sao/EvolveMemory/issues/19">issue #19</a>), and broader state/context milestones remain open (<a href="https://github.com/2sao7sao/EvolveMemory/issues/14">issue #14</a>).</li>
+            <li><strong>Hash embedding substitute:</strong> initial candidate ranking before gating still uses deterministic hash embeddings rather than a learned semantic retriever.</li>
+          </ul>
+        </div>
       </section>
+
+      <footer>
+        <span>MIT License · Copyright (c) 2026 2sao7sao</span>
+        <span>
+          <a href="https://github.com/2sao7sao/EvolveMemory/blob/main/CHANGELOG.md">Changelog</a> ·
+          <a href="https://github.com/2sao7sao/EvolveMemory/blob/main/CONTRIBUTING.md">Contributing</a> ·
+          <a href="https://github.com/2sao7sao/EvolveMemory/blob/main/SECURITY.md">Security</a>
+        </span>
+      </footer>
     </main>
   </body>
 </html>

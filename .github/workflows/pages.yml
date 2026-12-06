@@ -1,9 +1,11 @@
 name: Deploy Pages
 
-# The repository has no configured Pages site (API 404, checked 2026-11-16).
-# Keep publishing explicit until Settings > Pages is configured for Actions.
-# CI remains automatic; this workflow only controls the optional product page.
+# Deploys docs/ to GitHub Pages once Settings > Pages is configured with
+# GitHub Actions as the source. Pushes to main republish the static site, and
+# workflow_dispatch allows a manual redeploy without a code change.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
