@@ -1,18 +1,19 @@
-# EvolveMemory visual assets
+# EvolveMemory brand assets
 
-This project shares the 7SAO penguin mascot with the other repositories in the portfolio. Project identity is expressed by its own symbol, accent color (`#EFA3C3`), and factual product copy.
+EvolveMemory is **Layer 01 (the person layer)** of the 7SAO self-evolving agent stack, sharing the signature penguin mascot **童童 (Tongtong)** with [EvolveKB](https://github.com/2sao7sao/EvolveKB) and [Lean-4-Agent-Eval](https://github.com/2sao7sao/Lean-4-Agent-Eval).
 
 | File | Role and consumer |
 | --- | --- |
-| `penguin.png` | Transparent mascot export for this project; used inside the hero source. |
-| `project-mark.svg` | Small vector project identifier; paired with the shared mascot. |
-| `../readme-banner.svg` | Editable, self-contained hero source. The mascot is embedded so the source renders without remote image dependencies. |
-| `../readme-banner.png` | 1600 × 600 GitHub README export, shared by both language editions. |
+| `penguin.png` | Confirmed original Tongtong export (`complete` pose) from the owner's private `7sao-design` system. |
+| `project-mark.svg` | Small vector layer identifier paired with the memory accent (`#F2A2C7`). |
+| `../readme-banner.svg` | 1600 × 600 self-contained SVG hero source (embeds `complete` pose without remote image dependencies). |
+| `../readme-banner.png` | 1600 × 600 PNG README hero shared by both English and Chinese editions. |
+| `../../docs/assets/readme-banner.svg` | Copy of the self-contained hero inside `docs/assets/` so the static GitHub Pages site (`docs/index.html`) renders without parent-directory dependencies. |
 
-## Source and maintenance
+## Provenance and fidelity rules
 
-The owner supplied the character reference. The 2026-11-16 mascot illustration was generated with the built-in image generation tool using that reference, then exported at a smaller size for repository use. The new seated-computer pose replaces the earlier waving mascot. It is an illustration, not a product screenshot or an execution result.
-
-Keep the gray/cream character, mint scarf, snowflake, and soft hand-drawn texture consistent. Use the project's accent for the surrounding interface and symbol rather than recoloring the character. Keep substantial copy in selectable Markdown and limit banner text to the project name, purpose, and three capabilities.
-
-Edit the SVG source and re-export the PNG together. Verify the result at README width and at a narrow mobile width; keep the asset paths stable. Do not add measured-result badges to the artwork.
+- **Character:** Confirmed Tongtong (童童) original artwork from the owner's private `7sao-design` system, pose **`complete`**.
+- **Retired legacy artwork:** The previous AI-generated painterly laptop mascot (and its prompt file) as well as two unreferenced legacy hero PNGs (`evolvememory-math-runtime-hero.png`, `adaptive-memory-engine-hero.png`) were retired on 2026-12-05 for character fidelity.
+- **Fidelity rule:** Never redraw, recolor, stretch, or generate a new penguin. Use only confirmed original poses and scale proportionally.
+- **7SAO palette:** Ink `#111722` → `#161D2A`, line `#2B3443`, cream `#F7F5F0`, body `#D0D7E4`, scarf mint `#AFD6C7`. Layer accents: memory `#F2A2C7` (this repository), knowledge `#A3D5C6`, verification `#E8B78D`, evolution/vision `#B8B3F2`.
+- **Separation of concerns:** Brand artwork illustrates repository identity only; it is not a product screenshot or an execution result. Technical diagrams in `assets/*.svg` and `docs/assets/*.svg` remain separate.
