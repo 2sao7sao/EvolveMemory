@@ -587,13 +587,13 @@ PR #15 当时实现以下行为并通过本地验证；其画像强制确认规�
 
 原始日志保存在维护工作区 `reports/EvolveMemory-understanding-validation/` 的 `summary.json` 与四份 log，不是仓库内发布产物。**U0 本地实现完成，U01–U08 实际体验尚未验收。** 下一步为 **S1-a 最小宿主与临时上下文 / S0-c**，分别检查实际调用输入、回答和用户体验。
 
-上述为 PR #16 的历史验证范围。当时未调用 provider；后续 Draft PR #17 的真实宿主、运行结果与失败见第 13.4 节。广泛的稳定/变化/情境区分、自然对话和长期陪伴体验尚未证明。具体 U0 契约见 [runtime reference](runtime-reference.zh-CN.md)，体验要求见 U01–U08。
+上述为 PR #16 的历史验证范围。当时未调用 provider；后续 [PR #17](https://github.com/2sao7sao/EvolveMemory/pull/17) 与 [PR #18](https://github.com/2sao7sao/EvolveMemory/pull/18)（均于 2026-11-18 合入 `main`）的真实宿主、运行结果与剩余缺陷见第 13.4 节。广泛的稳定/变化/情境区分、自然对话和长期陪伴体验尚未证明。具体 U0 契约见 [runtime reference](runtime-reference.zh-CN.md)，体验要求见 U01–U08。
 
-### 13.4 真实项目续接试验（Draft PR #17，未合并）
+### 13.4 真实项目续接试验（PR #17 / PR #18，已合入 `main`）
 
-2026-11-16 已使用真实 `deepseek-flash` 运行固定 24 轮合成用户脚本，记忆组与仅近期上下文组各 24 条真实回答。双方仅保留同会话最近两组交互，跨 session 清空；记忆组经实际抽取、v2 读写、最多 50 条受控候选到最多 10 条模型选择、最终门控编译与回答。场景答案和 rubric 不进入模型。用户文本是测试编排，不代表项目所有者真实表达了这些偏好。
+2026-11-16 与 2026-11-18 已使用真实 `deepseek-flash` 运行固定 24 轮合成用户脚本，记忆组与仅近期上下文组各 24 条真实回答。双方仅保留同会话最近两组交互，跨 session 清空；记忆组经实际抽取、v2 读写、最多 50 条受控候选到最多 10 条模型选择、最终门控编译与回答。场景答案和 rubric 不进入模型。用户文本是测试编排，不代表项目所有者真实表达了这些偏好。
 
-实现与可复现命令见 [Draft PR #17](https://github.com/2sao7sao/EvolveMemory/pull/17)，[实际对话节选与全部试验结果](https://github.com/2sao7sao/EvolveMemory/blob/feat/live-project-continuation-20261116/docs/live-evaluation-results.md)。最终实测代码 `a1d94e3`：48 条回答、96 次调用、235825 输入 token / 19252 输出 token，费用峰值估算 $0.093850（非账单），0 调用错误。本地 205 tests / 165 subtests、11 确定性套件及 replay 通过；[该代码远端 CI](https://github.com/2sao7sao/EvolveMemory/actions/runs/43996663764)通过。PR #12 自身仍是文档提案，不包含 PR #17 代码。
+实现与可复现命令见已合并的 [PR #17](https://github.com/2sao7sao/EvolveMemory/pull/17) 与 [PR #18](https://github.com/2sao7sao/EvolveMemory/pull/18)，[实际对话节选与全部试验结果](live-evaluation-results.md)。首轮实测代码 `a1d94e3`：48 条回答、96 次调用、235825 输入 token / 19252 输出 token，费用峰值估算 $0.093850（非账单），0 调用错误；2026-11-18 极性修复后复跑 `c67dfaa`：48 条回答、121 次调用，费用峰值估算 $0.127819，0 调用错误，消除了错误画像，但暴露出 T23 项目文案事实在语义复核中被误拒（跟踪于 [issue #19](https://github.com/2sao7sao/EvolveMemory/issues/19)）。当前 `main`（`ce9e9a6`）本地通过 263 tests / 249 subtests、11 套确定性套件及 replay；[PR #12](https://github.com/2sao7sao/EvolveMemory/pull/12) 协议本身也已于 2026-11-18 合入 `main`。
 
 | 体验目标 | 实际结果 |
 | --- | --- |
@@ -605,7 +605,7 @@ PR #15 当时实现以下行为并通过本地验证；其画像强制确认规�
 
 源引用安全复核发现并修复了“query 原文绕过 compiled visibility 重新注入”的问题；最终版本各模型阶段仅收门控安全投影，回答来源取自同一最终 prompt-context 快照，missing retention 拒绝。已有安全回归不等于原子并发撤销已实现。
 
-**下一阶段顺序修正：**先修否定/纠正的证据方向与情境保留，阻断临时要求长期化，再修 typed state 更新；检查实际库内变化、派生画像和后续真实输入。随后才扩展未见场景与真人评估。维持自主理解方向，不能通过要求用户逐项确认来掩盖语义判断错误。PR #17 保持 Draft，#14 不关闭，U02/U04 不标通过。
+**下一阶段顺序修正：**[PR #18](https://github.com/2sao7sao/EvolveMemory/pull/18) 已修复否定证据极性与单轮子句污染并在 `c67dfaa` 复验通过，但 T23 持续性项目文案被语义复核误拒（[issue #19](https://github.com/2sao7sao/EvolveMemory/issues/19)）及更广状态/宿主边界（[issue #14](https://github.com/2sao7sao/EvolveMemory/issues/14)）仍打开；维持自主理解方向，不能通过要求用户逐项确认来掩盖语义判断错误，U01–U08 仍不标整体通过。
 
 ### 13.5 仍待后续完成
 
@@ -615,7 +615,7 @@ PR #15 当时实现以下行为并通过本地验证；其画像强制确认规�
 | `gating.py` / `context.py` | 多用途编译与本切片设置过滤 | 完整独立假设区、条件来源显示、澄清分支及与宿主的整合 |
 | `lifecycle/` / `interaction/` | ACTIVE-only 纠错、pending 取消与审批重查 | 纠错/撤销的完整派生传播、可审计交互结果、并发撤销语义 |
 | `events.py` | 状态/冷却及本轮逐事件开关 | 用户交付后的幂等回执、并发额度、回答发送状态 |
-| `service.py` 与 v2 HTTP | 旧 session runtime、v2 normalized 入口 | 完整宿主控制、交付回执与对话行为一致性；Draft PR #17 的有限宿主/真实捕获见13.4，不重新引入旧数据回退 |
+| `service.py` 与 v2 HTTP | 旧 session runtime、v2 normalized 入口 | 完整宿主控制、交付回执与对话行为一致性；已合入 PR #17 的有限宿主/真实捕获见 13.4，不重新引入旧数据回退 |
 
 真实模型帮助程度、完整跨线程索引/覆盖、生产鉴权与延迟目标均未由本轮文档或基础回归证明。
 
