@@ -7,7 +7,8 @@ EvolveMemory is **Layer 01 (the person layer)** of the 7SAO self-evolving agent 
 | `penguin.png` | Confirmed original Tongtong export (`complete` pose) from the owner's private `7sao-design` system. |
 | `project-mark.svg` | Small vector layer identifier paired with the memory accent (`#F2A2C7`). |
 | `../readme-banner.svg` | 1600 × 600 self-contained SVG hero source (embeds `complete` pose without remote image dependencies). |
-| `../readme-banner.png` | 1600 × 600 PNG README hero shared by both English and Chinese editions. |
+| `../readme-banner.png` | Original 1600 × 600 project banner. |
+| `../cover-en.png` · `../cover-zh.png` | 1440 × 420 README covers. Both use the original `penguin.png` at its native aspect ratio. |
 | `../../docs/assets/readme-banner.svg` | Copy of the self-contained hero inside `docs/assets/` so the static GitHub Pages site (`docs/index.html`) renders without parent-directory dependencies. |
 
 ## Provenance and fidelity rules

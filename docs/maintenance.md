@@ -148,7 +148,7 @@ The English and Chinese README now share a concise sequence: hero, one-line purp
 
 ## Brand assets
 
-Both language editions and `docs/index.html` share the 7SAO Layer 01 banner featuring the confirmed original Tongtong (`complete` pose) from `7sao-design` and the `#F2A2C7` memory accent; the earlier AI-generated laptop mascot was retired for character fidelity. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
+The original banners and `docs/index.html` share the 7SAO Layer 01 banner featuring the confirmed original Tongtong (`complete` pose) from `7sao-design` and the `#F2A2C7` memory accent; the earlier AI-generated laptop mascot was retired for character fidelity. [Asset inventory and provenance](../assets/brand/README.md). Existing technical figures remain separate from brand artwork.
 
 ## Tracked follow-up
 
